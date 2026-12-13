@@ -1,0 +1,6 @@
+name = "kupapReferences"
+version = "0.1.0"
+defaultTargets = ["KupapReferences"]
+
+[[lean_lib]]
+name = "KupapReferences"
