@@ -89,6 +89,10 @@ PINS = [
     (11916, "chiefInspectorMay", r"^1 головний державний інспектор сільського господарства україни (штраф) на громадян до", ("штраф",), (1,)),
     (11919, "regionalInspectorsMay", r"^2 головні державні інспектори сільського господарства .* їх заступники (штраф) на громадян до", ("штраф",), (2,)),
     (11922, "inspectorsMay", r"^3 старші державні інспектори сільського господарства державні інспектори сільського господарства (штраф) на громадян до", ("штраф",), (3,)),
+    (11688, "trafficPoliceRange", r"статтями (124 1) (126) статтею 132 1 цього кодексу", ("124 1", "126"), (1240100, 1260000)),
+    (4416, "excludedInsideRange", r"статт\S+ (124 2) .*виключено", ("124 2",), (1240200,)),
+    (888, "ownersLiableFor", r"частиною другою статті (122 2) частинами другою і третьою статті (132 1) цього кодексу зафіксовані", ("122 2", "132 1"), (1220200, 1320100)),
+    (14404, "enforcementNames", r"передбачені статтею (132 2) цього кодексу та про порушення правил зупинки", ("132 2",), (1320200,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
@@ -97,7 +101,7 @@ GUARDS = [
     ("article16316Named", r"\b163 16\b", [6063, 11652, 12114, 12183]),
 ]
 
-EXPECTED_COUNTS = {'reference': 1888, 'selfReference': 1, 'pin': 42}
+EXPECTED_COUNTS = {'reference': 1888, 'selfReference': 1, 'pin': 46}
 EXPECTED_TALLIES = {'byKind': {'article': 575, 'bareArticle': 575, 'other': 239, 'part': 495, 'point': 4},
  'notInForce': [[12663, 1860200], [12663, 1860400]],
  'anchorMissing': [],
@@ -210,6 +214,16 @@ EXTRA_LEAN = [
     "three ranks of officials is given a fine only. -/",
     "theorem driving_ban_no_official_may_impose :",
     "    tractorSanction.all (farmInspectionHears.contains ·) = true ∧ chiefInspectorMay ++ regionalInspectorsMay ++ inspectorsMay = [1, 2, 3] := by",
+    "  decide",
+    "",
+    "/-- The range «124-1 – 126» of article 235-1 runs over the excluded article 124-2. -/",
+    "theorem range_runs_over_an_excluded_article :",
+    "    excludedInsideRange.all (fun a => trafficPoliceRange.head! < a && a < trafficPoliceRange.getLast!) = true := by",
+    "  decide",
+    "",
+    "/-- Article 300-1 speaks of decisions under article 132-2, which article 14-3 does not name. -/",
+    "theorem enforcement_names_an_article_outside_the_owners_list :",
+    "    enforcementNames.all (fun a => !ownersLiableFor.contains a) = true := by",
     "  decide",
     "",
 ]

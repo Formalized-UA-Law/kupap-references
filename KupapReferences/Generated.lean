@@ -1997,6 +1997,14 @@ def chiefInspectorMay : List Nat := [1]
 def regionalInspectorsMay : List Nat := [2]
 /-- Line 11922: штраф. -/
 def inspectorsMay : List Nat := [3]
+/-- Line 11688: 124 1 / 126. -/
+def trafficPoliceRange : List Nat := [1240100, 1260000]
+/-- Line 4416: 124 2. -/
+def excludedInsideRange : List Nat := [1240200]
+/-- Line 888: 122 2 / 132 1. -/
+def ownersLiableFor : List Nat := [1220200, 1320100]
+/-- Line 14404: 132 2. -/
+def enforcementNames : List Nat := [1320200]
 
 theorem reference_count : references.length = 1888 := rfl
 theorem self_reference_count : selfReferences.length = 1 := rfl
@@ -2104,6 +2112,16 @@ theorem whole_articles_given_twice :
 three ranks of officials is given a fine only. -/
 theorem driving_ban_no_official_may_impose :
     tractorSanction.all (farmInspectionHears.contains ·) = true ∧ chiefInspectorMay ++ regionalInspectorsMay ++ inspectorsMay = [1, 2, 3] := by
+  decide
+
+/-- The range «124-1 – 126» of article 235-1 runs over the excluded article 124-2. -/
+theorem range_runs_over_an_excluded_article :
+    excludedInsideRange.all (fun a => trafficPoliceRange.head! < a && a < trafficPoliceRange.getLast!) = true := by
+  decide
+
+/-- Article 300-1 speaks of decisions under article 132-2, which article 14-3 does not name. -/
+theorem enforcement_names_an_article_outside_the_owners_list :
+    enforcementNames.all (fun a => !ownersLiableFor.contains a) = true := by
   decide
 
 end KupapReferences.Generated

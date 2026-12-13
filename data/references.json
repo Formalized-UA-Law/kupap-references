@@ -30695,6 +30695,50 @@
       "values": [
         3
       ]
+    },
+    {
+      "line": 11688,
+      "name": "trafficPoliceRange",
+      "words": [
+        "124 1",
+        "126"
+      ],
+      "values": [
+        1240100,
+        1260000
+      ]
+    },
+    {
+      "line": 4416,
+      "name": "excludedInsideRange",
+      "words": [
+        "124 2"
+      ],
+      "values": [
+        1240200
+      ]
+    },
+    {
+      "line": 888,
+      "name": "ownersLiableFor",
+      "words": [
+        "122 2",
+        "132 1"
+      ],
+      "values": [
+        1220200,
+        1320100
+      ]
+    },
+    {
+      "line": 14404,
+      "name": "enforcementNames",
+      "words": [
+        "132 2"
+      ],
+      "values": [
+        1320200
+      ]
     }
   ],
   "guards": [
@@ -30725,7 +30769,7 @@
   "counts": {
     "reference": 1888,
     "selfReference": 1,
-    "pin": 42
+    "pin": 46
   },
   "tallies": {
     "byKind": {
