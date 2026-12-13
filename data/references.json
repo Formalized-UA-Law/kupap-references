@@ -30865,6 +30865,248 @@
         1750000,
         1880800
       ]
+    },
+    {
+      "line": 1314,
+      "name": "lrGeneralTermMonths",
+      "words": [
+        "два"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 1326,
+      "name": "lrBorderTermMonths",
+      "words": [
+        "204 1",
+        "204 2",
+        "трьох"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 11385,
+      "name": "lrBorderServiceHears",
+      "words": [
+        "204 2"
+      ],
+      "values": [
+        2040200
+      ]
+    },
+    {
+      "line": 4185,
+      "name": "lrVehiclesDefinedFor",
+      "words": [
+        "121",
+        "126",
+        "127 1",
+        "128 1",
+        "129",
+        "132 1",
+        "133 1",
+        "133 2",
+        "139",
+        "140"
+      ],
+      "values": [
+        1210000,
+        1220000,
+        1230000,
+        1240000,
+        1250000,
+        1260000,
+        1270100,
+        1280000,
+        1280100,
+        1290000,
+        1320100,
+        1330100,
+        1330200,
+        1390000,
+        1400000
+      ]
+    },
+    {
+      "line": 4656,
+      "name": "lrVehiclesUsedIn",
+      "words": [
+        "керування транспортними засобами"
+      ],
+      "values": [
+        1300000
+      ]
+    },
+    {
+      "line": 11778,
+      "name": "lrPlantBodyHears",
+      "words": [
+        "172 1 1"
+      ],
+      "values": [
+        1720101
+      ]
+    },
+    {
+      "line": 11784,
+      "name": "lrPlantBodyCeiling",
+      "words": [
+        "вісімнадцяти"
+      ],
+      "values": [
+        18
+      ]
+    },
+    {
+      "line": 7587,
+      "name": "lrPlantFine",
+      "words": [
+        "ста",
+        "двохсот"
+      ],
+      "values": [
+        100,
+        200
+      ]
+    },
+    {
+      "line": 11580,
+      "name": "lrLabourBodyHears",
+      "words": [
+        "47"
+      ],
+      "values": [
+        47
+      ]
+    },
+    {
+      "line": 11592,
+      "name": "lrLabourBodyCeiling",
+      "words": [
+        "ста"
+      ],
+      "values": [
+        100
+      ]
+    },
+    {
+      "line": 1701,
+      "name": "lrSubsoilFineOnOfficials",
+      "words": [
+        "двохсот",
+        "п'ятисот"
+      ],
+      "values": [
+        200,
+        500
+      ]
+    },
+    {
+      "line": 13546,
+      "name": "lrDiscountBankingDays",
+      "words": [
+        "10",
+        "банківських днів"
+      ],
+      "values": [
+        10
+      ]
+    },
+    {
+      "line": 14431,
+      "name": "lrDiscountDays",
+      "words": [
+        "десяти",
+        "днів"
+      ],
+      "values": [
+        10
+      ]
+    },
+    {
+      "line": 13090,
+      "name": "lrLicenceSeizedFor",
+      "words": [
+        "три"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 13093,
+      "name": "lrLicenceTermCalled",
+      "words": [
+        "річного"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 14530,
+      "name": "lrWarningOnTheSpot",
+      "words": [
+        "попередження",
+        "116"
+      ],
+      "values": [
+        116
+      ]
+    },
+    {
+      "line": 3873,
+      "name": "lrArticle116Sanction",
+      "words": [
+        "штрафу"
+      ],
+      "values": [
+        116
+      ]
+    },
+    {
+      "line": 12675,
+      "name": "lrInspectorFirstList",
+      "words": [
+        "стаття 87"
+      ],
+      "values": [
+        87
+      ]
+    },
+    {
+      "line": 12739,
+      "name": "lrInspectorSecondList",
+      "words": [
+        "стаття 89"
+      ],
+      "values": [
+        89
+      ]
+    },
+    {
+      "line": 12904,
+      "name": "lrDecisionSentWithinDays",
+      "words": [
+        "п'ятнадцяти"
+      ],
+      "values": [
+        15
+      ]
+    },
+    {
+      "line": 13645,
+      "name": "lrDecisionSentWithinDaysToo",
+      "words": [
+        "трьох"
+      ],
+      "values": [
+        3
+      ]
     }
   ],
   "guards": [
@@ -30895,7 +31137,7 @@
   "counts": {
     "reference": 1888,
     "selfReference": 1,
-    "pin": 57
+    "pin": 78
   },
   "tallies": {
     "byKind": {

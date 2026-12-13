@@ -2027,6 +2027,48 @@ def policePartOf1162 : List Nat := [1160200]
 def fireBrigadeProtocols : List Nat := [1200000, 1750000, 1880800]
 /-- Line 12880: 120 / 175 / 188 8. -/
 def noProtocolFor : List Nat := [1200000, 1750000, 1880800]
+/-- Line 1314: два. -/
+def lrGeneralTermMonths : List Nat := [2]
+/-- Line 1326: 204 1 / 204 2 / трьох. -/
+def lrBorderTermMonths : List Nat := [3]
+/-- Line 11385: 204 2. -/
+def lrBorderServiceHears : List Nat := [2040200]
+/-- Line 4185: 121 / 126 / 127 1 / 128 1 / 129 / 132 1 / 133 1 / 133 2 / 139 / 140. -/
+def lrVehiclesDefinedFor : List Nat := [1210000, 1220000, 1230000, 1240000, 1250000, 1260000, 1270100, 1280000, 1280100, 1290000, 1320100, 1330100, 1330200, 1390000, 1400000]
+/-- Line 4656: керування транспортними засобами. -/
+def lrVehiclesUsedIn : List Nat := [1300000]
+/-- Line 11778: 172 1 1. -/
+def lrPlantBodyHears : List Nat := [1720101]
+/-- Line 11784: вісімнадцяти. -/
+def lrPlantBodyCeiling : List Nat := [18]
+/-- Line 7587: ста / двохсот. -/
+def lrPlantFine : List Nat := [100, 200]
+/-- Line 11580: 47. -/
+def lrLabourBodyHears : List Nat := [47]
+/-- Line 11592: ста. -/
+def lrLabourBodyCeiling : List Nat := [100]
+/-- Line 1701: двохсот / п'ятисот. -/
+def lrSubsoilFineOnOfficials : List Nat := [200, 500]
+/-- Line 13546: 10 / банківських днів. -/
+def lrDiscountBankingDays : List Nat := [10]
+/-- Line 14431: десяти / днів. -/
+def lrDiscountDays : List Nat := [10]
+/-- Line 13090: три. -/
+def lrLicenceSeizedFor : List Nat := [3]
+/-- Line 13093: річного. -/
+def lrLicenceTermCalled : List Nat := [1]
+/-- Line 14530: попередження / 116. -/
+def lrWarningOnTheSpot : List Nat := [116]
+/-- Line 3873: штрафу. -/
+def lrArticle116Sanction : List Nat := [116]
+/-- Line 12675: стаття 87. -/
+def lrInspectorFirstList : List Nat := [87]
+/-- Line 12739: стаття 89. -/
+def lrInspectorSecondList : List Nat := [89]
+/-- Line 12904: п'ятнадцяти. -/
+def lrDecisionSentWithinDays : List Nat := [15]
+/-- Line 13645: трьох. -/
+def lrDecisionSentWithinDaysToo : List Nat := [3]
 
 theorem reference_count : references.length = 1888 := rfl
 theorem self_reference_count : selfReferences.length = 1 := rfl
@@ -2156,6 +2198,38 @@ theorem parts_given_twice :
 /-- Article 255 lets the fire brigade draw up protocols on the three articles for which
 article 258 says no protocol is drawn up. -/
 theorem protocols_allowed_and_not_drawn_up : fireBrigadeProtocols = noProtocolFor := by
+  decide
+
+/-- The least fine of article 172-1-1 is above the ceiling of the body's highest official. -/
+theorem fine_floor_above_the_ceiling :
+    lrPlantBodyCeiling.all (fun c => lrPlantFine.all (fun f => decide (c < f))) = true := by
+  decide
+
+/-- The labour-safety body may fine up to 100; article 47 fines officials from 200. -/
+theorem labour_body_cannot_fine_officials :
+    lrLabourBodyCeiling.all (fun c => lrSubsoilFineOnOfficials.all (fun f => decide (c < f))) = true := by
+  decide
+
+/-- Two months from commission in general; three months from discovery for article 204-2,
+which part one does not except. -/
+theorem two_terms_for_article_204_2 :
+    (lrGeneralTermMonths.zip lrBorderTermMonths).all (fun p => decide (p.1 < p.2)) = true ∧ lrBorderServiceHears = [2040200] := by
+  decide
+
+/-- «Транспортні засоби» is defined for a list of articles that leaves out article 130. -/
+theorem vehicles_defined_without_article_130 :
+    lrVehiclesUsedIn.all (fun a => !lrVehiclesDefinedFor.contains a) = true := by
+  decide
+
+/-- The same decision is sent within fifteen days and within three. -/
+theorem two_terms_for_sending :
+    (lrDecisionSentWithinDaysToo.zip lrDecisionSentWithinDays).all (fun p => decide (p.1 < p.2)) = true := by
+  decide
+
+/-- Wordings of the linear read of the whole Code. -/
+theorem linear_read_wordings :
+    lrDiscountBankingDays = lrDiscountDays ∧ lrLicenceSeizedFor = [3] ∧ lrLicenceTermCalled = [1] ∧ lrWarningOnTheSpot = lrArticle116Sanction ∧
+      lrInspectorFirstList = [87] ∧ lrInspectorSecondList = [89] := by
   decide
 
 end KupapReferences.Generated
