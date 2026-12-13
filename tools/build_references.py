@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Check the links of the text to its own anchors.
+"""Check the links of the Code of Administrative Offences to its own anchors, and pin provisions that do not agree.
 
 Every link of the text to an anchor of the same text is read: the article and
 the part its words name, and the article and the part its anchor stands in.
-References in words to a part or a point, of the same article or of another,
-are checked against the parts and points that article has.
+
+Pinned by their wording: the lists of articles 221, 222, 218, 219, 255 and 288
+that say who hears a case and who draws up a protocol, for the articles and
+parts they skip, name twice or name after exclusion; a penalty only a court may
+impose in a case a court does not hear; the one-day term of article 277 against
+the three days of article 277-2; three repeated offences fined less than the
+first one.
 """
 
 from __future__ import annotations
@@ -40,11 +45,41 @@ TITLE_ON_NEXT_LINE = True
 BODY_NOTES = frozenset()
 
 # (line, name, wording on the softened line, the words it must capture, their values)
-PINS = []
+PINS = [
+    (11343, "courtsRangeAround1733", r"172 4 172 20 (173) (173 2) (173 4) (173 7) частинами другою і третьою статті 173 8", ("173", "173 2", "173 4", "173 7"), (1730000, 1730200, 1730400, 1730700)),
+    (12360, "policeRangeAround1733", r" (173) (173 2) (173 4) (173 6) (173 7) частини друга і третя статті 173 8", ("173", "173 2", "173 4", "173 6", "173 7"), (1730000, 1730200, 1730400, 1730600, 1730700)),
+    (11304, "commissionPartOf154", r"149 152 частиною (\S+) статті 154 статтями 155 155 2", ("першою",), (1,)),
+    (11343, "courtsPartOf154", r"статтями 146 149 1 частиною (\S+) статті 154 статтею 155 1", ("другою",), (2,)),
+    (837, "minorsPartOf154", r"статтею 139 частиною (\S+) статті 154 частиною другою статті 156", ("третьою",), (3,)),
+    (5418, "thirdSanctionOf154", r"^тягнуть за собою накладення штрафу на громадян від ста до двохсот неоподатковуваних мінімумів доходів громадян (з конфіскацією тварин)", ("з конфіскацією тварин",), (3,)),
+    (1158, "postsBanBy", r"^позбавлення права обіймати певні посади або займатися певною діяльністю заборона здійснення лобіювання призначаються (судом) строком на (\S+) рік", ("судом", "один"), (1,)),
+    (7605, "verifierSanction", r"на посадових осіб верифікатора .* (з позбавленням права обіймати певні посади або займатися певною діяльністю) строком на один рік$", ("з позбавленням права обіймати певні посади або займатися певною діяльністю",), (1720102,)),
+    (12021, "verifierHeardBy", r"технічного регулювання розглядає справи про адміністративні правопорушення передбачені статтями (172 1 2) і 188 9 цього кодексу$", ("172 1 2",), (1720102,)),
+    (11343, "courtsHear44And89", r"частиною першою статті (44) статтею 44 1 .* статтями 85 1 88 88 2 (89) 90 91", ("44", "89"), (440000, 890000)),
+    (11370, "policeHear44And89", r"частина перша статті (44) стаття (89) частина друга статті 106 1", ("44", "89"), (440000, 890000)),
+    (13471, "heardWithinADay", r"^справи про адміністративні правопорушення передбачені статтею 42 2 частиною першою статті 44 статтями 44 1 106 1 106 2 162 .* 203 206 1 розглядаються протягом (доби)", ("доби",), (1,)),
+    (13489, "summonsDaysBefore", r"^повістка особі яка притягається до адміністративної відповідальності вручається не пізніш як за (\S+) доби до дня розгляду справи в суді", ("три",), (3,)),
+    (12718, "protocolBodies", r"віднесено до відання органів зазначених у статтях (222) (244 21) (244 24) цього кодексу", ("222", "244 21", "244 24"), (2220000, 2442100, 2442400)),
+    (12183, "auditBodyHears", r"^орган суспільного нагляду за аудиторською діяльністю розглядає справи .* стаття (163 16) крім", ("163 16",), (2442200,)),
+    (13969, "parkingAppealParts", r"частини перша третя та (\S+) статті 122 частини перша друга та восьма статті 152 1", ("шоста",), (1, 3, 6)),
+    (11325, "parkingInspectorParts", r"частинами першою третьою і (\S+) статті 122 частинами першою другою та восьмою статті 152 1", ("сьомою",), (1, 3, 7)),
+    (11343, "courtsPartsOf181", r"частинами першою другою і (\S+) статті 181 частиною другою статті 182", ("третьою",), (1, 2, 3)),
+    (8472, "excludedPartOf181", r"^частину (третю) статті 181 виключено", ("третю",), (3,)),
+    (3156, "architectFirstFine", r"від (\S+) до (\S+ \S+) неоподатковуваних мінімумів доходів громадян$", ("двох", "трьох тисяч"), (2000, 3000)),
+    (3162, "architectRepeatFine", r"від (\S+ \S+ \S+) до (\S+ \S+ \S+) неоподатковуваних мі", ("однієї тисячі п'ятисот", "однієї тисячі семисот"), (1500, 1700)),
+    (3174, "officialFirstFine", r"^тягнуть за собою накладення штрафу на посадових осіб від (\S+) до (\S+) неоподатковуваних", ("п'ятисот", "шестисот"), (500, 600)),
+    (3180, "officialRepeatFine", r"^тягнуть за собою накладення штрафу на посадових осіб від (\S+) до (\S+ \S+) неоподатковуваних", ("двохсот", "двохсот п'ятдесяти"), (200, 250)),
+    (3771, "boatFirstFine", r"^тягне за собою попередження або накладення штрафу в розмірі (\S+ \S+) неоподатковуваних", ("двадцяти п'яти",), (25,)),
+    (3777, "boatRepeatFine", r"^тягне за собою накладення штрафу в розмірі (\S+) неоподатковуваних", ("двадцяти",), (20,)),
+]
 # (name, wording on the softened line, the lines that must have it and no other)
-GUARDS = []
+GUARDS = [
+    ("article1733Named", r"\b173 3\b", [8121]),
+    ("article172102Named", r"\b172 1 2\b", [7593, 12021]),
+    ("article16316Named", r"\b163 16\b", [6063, 11652, 12114, 12183]),
+]
 
-EXPECTED_COUNTS = {'reference': 1888, 'selfReference': 1, 'pin': 0}
+EXPECTED_COUNTS = {'reference': 1888, 'selfReference': 1, 'pin': 25}
 EXPECTED_TALLIES = {'byKind': {'article': 575, 'bareArticle': 575, 'other': 239, 'part': 495, 'point': 4},
  'notInForce': [[12663, 1860200], [12663, 1860400]],
  'anchorMissing': [],
@@ -84,7 +119,54 @@ EXPECTED_TALLIES = {'byKind': {'article': 575, 'bareArticle': 575, 'other': 239,
  'selfMissing': [],
  'duplicatePoints': []}
 
-EXTRA_LEAN = []
+EXTRA_LEAN = [
+    "/-- Neither the courts' list nor the police list names article 173-3, between 173-2 and 173-4. -/",
+    "theorem article_173_3_is_skipped :",
+    "    !courtsRangeAround1733.contains 1730300 ∧ !policeRangeAround1733.contains 1730300 := by",
+    "  decide",
+    "",
+    "/-- Article 154: the commission hears part one, the court part two; the confiscation stands",
+    "in the third sanction, which neither names. -/",
+    "theorem part_three_of_154_is_heard_by_nobody :",
+    "    thirdSanctionOf154.all (fun p => !commissionPartOf154.contains p && !courtsPartOf154.contains p) = true ∧",
+    "      minorsPartOf154 = thirdSanctionOf154 := by",
+    "  decide",
+    "",
+    "/-- Article 172-1-2 carries a ban only a court imposes; the body that hears it is not a court. -/",
+    "theorem court_only_ban_outside_court : verifierSanction = verifierHeardBy := by",
+    "  decide",
+    "",
+    "/-- Part one of article 44 and article 89 are given both to the courts and to the police. -/",
+    "theorem two_bodies_for_the_same_case : courtsHear44And89 = policeHear44And89 := by",
+    "  decide",
+    "",
+    "/-- A case heard within a day cannot have a summons served three days before the hearing. -/",
+    "theorem a_day_is_shorter_than_three :",
+    "    heardWithinADay.all (fun d => summonsDaysBefore.all (fun s => decide (d < s))) = true := by",
+    "  decide",
+    "",
+    "/-- Article 255 names the bodies of articles 222 to 244-21 and 244-24; article 244-22 is between. -/",
+    "theorem audit_body_is_between :",
+    "    auditBodyHears.all (fun a => protocolBodies.all (fun b => a != b) && decide (2442100 < a) && decide (a < 2442400)) = true := by",
+    "  decide",
+    "",
+    "/-- The parking inspector hears parts 1, 3 and 7 of article 122; the appeal rule names 1, 3 and 6. -/",
+    "theorem parking_parts_differ :",
+    "    parkingInspectorParts.filter (fun p => !parkingAppealParts.contains p) = [7] := by",
+    "  decide",
+    "",
+    "/-- Article 221 names part three of article 181, which is excluded. -/",
+    "theorem courts_name_an_excluded_part : excludedPartOf181.all (courtsPartsOf181.contains ·) = true := by",
+    "  decide",
+    "",
+    "/-- Three repeated offences fined less than the first: articles 96-1 (twice) and 114. -/",
+    "theorem repeat_is_fined_less :",
+    "    architectRepeatFine.getLast? = some 1700 ∧ architectFirstFine.head? = some 2000 ∧",
+    "      officialRepeatFine.getLast? = some 250 ∧ officialFirstFine.head? = some 500 ∧",
+    "      boatRepeatFine = [20] ∧ boatFirstFine = [25] := by",
+    "  decide",
+    "",
+]
 
 
 ANCHOR_RE = re.compile(r'^<a id="n(\d+)"></a>\s*$')

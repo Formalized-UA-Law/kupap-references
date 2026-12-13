@@ -1913,6 +1913,57 @@ def selfReferences : List SelfRef := [
 /-- Lines where a part has a second point with a number it already has. -/
 def duplicatePoints : List Nat := []
 
+/-- Line 11343: 173 / 173 2 / 173 4 / 173 7. -/
+def courtsRangeAround1733 : List Nat := [1730000, 1730200, 1730400, 1730700]
+/-- Line 12360: 173 / 173 2 / 173 4 / 173 6 / 173 7. -/
+def policeRangeAround1733 : List Nat := [1730000, 1730200, 1730400, 1730600, 1730700]
+/-- Line 11304: першою. -/
+def commissionPartOf154 : List Nat := [1]
+/-- Line 11343: другою. -/
+def courtsPartOf154 : List Nat := [2]
+/-- Line 837: третьою. -/
+def minorsPartOf154 : List Nat := [3]
+/-- Line 5418: з конфіскацією тварин. -/
+def thirdSanctionOf154 : List Nat := [3]
+/-- Line 1158: судом / один. -/
+def postsBanBy : List Nat := [1]
+/-- Line 7605: з позбавленням права обіймати певні посади або займатися певною діяльністю. -/
+def verifierSanction : List Nat := [1720102]
+/-- Line 12021: 172 1 2. -/
+def verifierHeardBy : List Nat := [1720102]
+/-- Line 11343: 44 / 89. -/
+def courtsHear44And89 : List Nat := [440000, 890000]
+/-- Line 11370: 44 / 89. -/
+def policeHear44And89 : List Nat := [440000, 890000]
+/-- Line 13471: доби. -/
+def heardWithinADay : List Nat := [1]
+/-- Line 13489: три. -/
+def summonsDaysBefore : List Nat := [3]
+/-- Line 12718: 222 / 244 21 / 244 24. -/
+def protocolBodies : List Nat := [2220000, 2442100, 2442400]
+/-- Line 12183: 163 16. -/
+def auditBodyHears : List Nat := [2442200]
+/-- Line 13969: шоста. -/
+def parkingAppealParts : List Nat := [1, 3, 6]
+/-- Line 11325: сьомою. -/
+def parkingInspectorParts : List Nat := [1, 3, 7]
+/-- Line 11343: третьою. -/
+def courtsPartsOf181 : List Nat := [1, 2, 3]
+/-- Line 8472: третю. -/
+def excludedPartOf181 : List Nat := [3]
+/-- Line 3156: двох / трьох тисяч. -/
+def architectFirstFine : List Nat := [2000, 3000]
+/-- Line 3162: однієї тисячі п'ятисот / однієї тисячі семисот. -/
+def architectRepeatFine : List Nat := [1500, 1700]
+/-- Line 3174: п'ятисот / шестисот. -/
+def officialFirstFine : List Nat := [500, 600]
+/-- Line 3180: двохсот / двохсот п'ятдесяти. -/
+def officialRepeatFine : List Nat := [200, 250]
+/-- Line 3771: двадцяти п'яти. -/
+def boatFirstFine : List Nat := [25]
+/-- Line 3777: двадцяти. -/
+def boatRepeatFine : List Nat := [20]
+
 theorem reference_count : references.length = 1888 := rfl
 theorem self_reference_count : selfReferences.length = 1 := rfl
 
@@ -1945,6 +1996,52 @@ theorem parts_elsewhere_by_count :
 theorem self_references_missing :
     (selfReferences.filter (fun r => !r.found)).map (fun r => (r.line, r.part)) =
       [] := by
+  decide
+
+/-- Neither the courts' list nor the police list names article 173-3, between 173-2 and 173-4. -/
+theorem article_173_3_is_skipped :
+    !courtsRangeAround1733.contains 1730300 ∧ !policeRangeAround1733.contains 1730300 := by
+  decide
+
+/-- Article 154: the commission hears part one, the court part two; the confiscation stands
+in the third sanction, which neither names. -/
+theorem part_three_of_154_is_heard_by_nobody :
+    thirdSanctionOf154.all (fun p => !commissionPartOf154.contains p && !courtsPartOf154.contains p) = true ∧
+      minorsPartOf154 = thirdSanctionOf154 := by
+  decide
+
+/-- Article 172-1-2 carries a ban only a court imposes; the body that hears it is not a court. -/
+theorem court_only_ban_outside_court : verifierSanction = verifierHeardBy := by
+  decide
+
+/-- Part one of article 44 and article 89 are given both to the courts and to the police. -/
+theorem two_bodies_for_the_same_case : courtsHear44And89 = policeHear44And89 := by
+  decide
+
+/-- A case heard within a day cannot have a summons served three days before the hearing. -/
+theorem a_day_is_shorter_than_three :
+    heardWithinADay.all (fun d => summonsDaysBefore.all (fun s => decide (d < s))) = true := by
+  decide
+
+/-- Article 255 names the bodies of articles 222 to 244-21 and 244-24; article 244-22 is between. -/
+theorem audit_body_is_between :
+    auditBodyHears.all (fun a => protocolBodies.all (fun b => a != b) && decide (2442100 < a) && decide (a < 2442400)) = true := by
+  decide
+
+/-- The parking inspector hears parts 1, 3 and 7 of article 122; the appeal rule names 1, 3 and 6. -/
+theorem parking_parts_differ :
+    parkingInspectorParts.filter (fun p => !parkingAppealParts.contains p) = [7] := by
+  decide
+
+/-- Article 221 names part three of article 181, which is excluded. -/
+theorem courts_name_an_excluded_part : excludedPartOf181.all (courtsPartsOf181.contains ·) = true := by
+  decide
+
+/-- Three repeated offences fined less than the first: articles 96-1 (twice) and 114. -/
+theorem repeat_is_fined_less :
+    architectRepeatFine.getLast? = some 1700 ∧ architectFirstFine.head? = some 2000 ∧
+      officialRepeatFine.getLast? = some 250 ∧ officialFirstFine.head? = some 500 ∧
+      boatRepeatFine = [20] ∧ boatFirstFine = [25] := by
   decide
 
 end KupapReferences.Generated
