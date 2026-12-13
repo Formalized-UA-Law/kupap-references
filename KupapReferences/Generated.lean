@@ -1979,6 +1979,24 @@ def intelligenceServiceTakes : List Nat := [2350300]
 def roadFineTerm : List Nat := [30]
 /-- Line 14449: підлягає примусовому виконанню протягом 30 днів. -/
 def transportFineTerm : List Nat := [30]
+/-- Line 11304: 181 1 / 183. -/
+def commissionWholeArticles : List Nat := [1810100, 1830000]
+/-- Line 11370: 181 1 / 183. -/
+def policeWholeArticles : List Nat := [1810100, 1830000]
+/-- Line 11418: 183. -/
+def rescueWholeArticles : List Nat := [1830000]
+/-- Line 11304: 104 1. -/
+def commissionHears1041 : List Nat := [1040100]
+/-- Line 11910: 104 1 / 108. -/
+def farmInspectionHears : List Nat := [1040100, 1080000]
+/-- Line 3630: позбавлення права керування / одного. -/
+def tractorSanction : List Nat := [1080000]
+/-- Line 11916: штраф. -/
+def chiefInspectorMay : List Nat := [1]
+/-- Line 11919: штраф. -/
+def regionalInspectorsMay : List Nat := [2]
+/-- Line 11922: штраф. -/
+def inspectorsMay : List Nat := [3]
 
 theorem reference_count : references.length = 1888 := rfl
 theorem self_reference_count : selfReferences.length = 1 := rfl
@@ -2073,6 +2091,19 @@ theorem intelligence_reservists_are_left_out :
 
 /-- Articles 300-1 and 300-2 use the same thirty days: one for paying, the other for enforcing. -/
 theorem thirty_days_for_two_things : roadFineTerm = transportFineTerm := by
+  decide
+
+/-- Articles 181-1 and 183 are given whole to the commissions and to the police; 183 also to a
+third body; 104-1 to the commissions and to the farm inspection. -/
+theorem whole_articles_given_twice :
+    commissionWholeArticles = policeWholeArticles ∧ rescueWholeArticles.all (commissionWholeArticles.contains ·) = true ∧
+      commissionHears1041.all (farmInspectionHears.contains ·) = true := by
+  decide
+
+/-- The farm inspection hears article 108, whose sanction has a ban on driving; each of its
+three ranks of officials is given a fine only. -/
+theorem driving_ban_no_official_may_impose :
+    tractorSanction.all (farmInspectionHears.contains ·) = true ∧ chiefInspectorMay ++ regionalInspectorsMay ++ inspectorsMay = [1, 2, 3] := by
   decide
 
 end KupapReferences.Generated

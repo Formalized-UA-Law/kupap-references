@@ -30598,6 +30598,103 @@
       "values": [
         30
       ]
+    },
+    {
+      "line": 11304,
+      "name": "commissionWholeArticles",
+      "words": [
+        "181 1",
+        "183"
+      ],
+      "values": [
+        1810100,
+        1830000
+      ]
+    },
+    {
+      "line": 11370,
+      "name": "policeWholeArticles",
+      "words": [
+        "181 1",
+        "183"
+      ],
+      "values": [
+        1810100,
+        1830000
+      ]
+    },
+    {
+      "line": 11418,
+      "name": "rescueWholeArticles",
+      "words": [
+        "183"
+      ],
+      "values": [
+        1830000
+      ]
+    },
+    {
+      "line": 11304,
+      "name": "commissionHears1041",
+      "words": [
+        "104 1"
+      ],
+      "values": [
+        1040100
+      ]
+    },
+    {
+      "line": 11910,
+      "name": "farmInspectionHears",
+      "words": [
+        "104 1",
+        "108"
+      ],
+      "values": [
+        1040100,
+        1080000
+      ]
+    },
+    {
+      "line": 3630,
+      "name": "tractorSanction",
+      "words": [
+        "позбавлення права керування",
+        "одного"
+      ],
+      "values": [
+        1080000
+      ]
+    },
+    {
+      "line": 11916,
+      "name": "chiefInspectorMay",
+      "words": [
+        "штраф"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 11919,
+      "name": "regionalInspectorsMay",
+      "words": [
+        "штраф"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 11922,
+      "name": "inspectorsMay",
+      "words": [
+        "штраф"
+      ],
+      "values": [
+        3
+      ]
     }
   ],
   "guards": [
@@ -30628,7 +30725,7 @@
   "counts": {
     "reference": 1888,
     "selfReference": 1,
-    "pin": 33
+    "pin": 42
   },
   "tallies": {
     "byKind": {

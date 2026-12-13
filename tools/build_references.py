@@ -80,6 +80,15 @@ PINS = [
     (11721, "intelligenceServiceTakes", r"статті 210 210 1 211 у частині правопорушень вчинених (військовозобов.?язаними служби зовнішньої розвідки україни)$", ("військовозобов'язаними служби зовнішньої розвідки україни",), (2350300,)),
     (14434, "roadFineTerm", r"^у разі несплати штрафу особами зазначеними у частинах першій та другій статті 14 2 цього кодексу (протягом 30 днів з дня набрання законної сили постановою)", ("протягом 30 днів з дня набрання законної сили постановою",), (30,)),
     (14449, "transportFineTerm", r"^у разі несплати штрафу особами зазначеними у частині першій цієї статті постанова .* (підлягає примусовому виконанню протягом 30 днів) з дня набрання нею законної сили$", ("підлягає примусовому виконанню протягом 30 днів",), (30,)),
+    (11304, "commissionWholeArticles", r"статтею (181 1) частиною першою статті 182 статтями (183) 185 12 186 189", ("181 1", "183"), (1810100, 1830000)),
+    (11370, "policeWholeArticles", r"статті 180 (181 1) частина перша статті 182 статті (183) 192 194 195", ("181 1", "183"), (1810100, 1830000)),
+    (11418, "rescueWholeArticles", r"статті (183) 185 14 188 8$", ("183",), (1830000,)),
+    (11304, "commissionHears1041", r"статтями 45 46 92 99 103 1 103 2 104 (104 1) статтею 136", ("104 1",), (1040100,)),
+    (11910, "farmInspectionHears", r"статті (104 1) (108)$", ("104 1", "108"), (1040100, 1080000)),
+    (3630, "tractorSanction", r"^тягне за собою накладення штрафу від шести до двадцяти неоподатковуваних мінімумів доходів громадян або (позбавлення права керування) зазначеними машинами на строк до (\S+) місяця$", ("позбавлення права керування", "одного"), (1080000,)),
+    (11916, "chiefInspectorMay", r"^1 головний державний інспектор сільського господарства україни (штраф) на громадян до", ("штраф",), (1,)),
+    (11919, "regionalInspectorsMay", r"^2 головні державні інспектори сільського господарства .* їх заступники (штраф) на громадян до", ("штраф",), (2,)),
+    (11922, "inspectorsMay", r"^3 старші державні інспектори сільського господарства державні інспектори сільського господарства (штраф) на громадян до", ("штраф",), (3,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
@@ -88,7 +97,7 @@ GUARDS = [
     ("article16316Named", r"\b163 16\b", [6063, 11652, 12114, 12183]),
 ]
 
-EXPECTED_COUNTS = {'reference': 1888, 'selfReference': 1, 'pin': 33}
+EXPECTED_COUNTS = {'reference': 1888, 'selfReference': 1, 'pin': 42}
 EXPECTED_TALLIES = {'byKind': {'article': 575, 'bareArticle': 575, 'other': 239, 'part': 495, 'point': 4},
  'notInForce': [[12663, 1860200], [12663, 1860400]],
  'anchorMissing': [],
@@ -188,6 +197,19 @@ EXTRA_LEAN = [
     "",
     "/-- Articles 300-1 and 300-2 use the same thirty days: one for paying, the other for enforcing. -/",
     "theorem thirty_days_for_two_things : roadFineTerm = transportFineTerm := by",
+    "  decide",
+    "",
+    "/-- Articles 181-1 and 183 are given whole to the commissions and to the police; 183 also to a",
+    "third body; 104-1 to the commissions and to the farm inspection. -/",
+    "theorem whole_articles_given_twice :",
+    "    commissionWholeArticles = policeWholeArticles ∧ rescueWholeArticles.all (commissionWholeArticles.contains ·) = true ∧",
+    "      commissionHears1041.all (farmInspectionHears.contains ·) = true := by",
+    "  decide",
+    "",
+    "/-- The farm inspection hears article 108, whose sanction has a ban on driving; each of its",
+    "three ranks of officials is given a fine only. -/",
+    "theorem driving_ban_no_official_may_impose :",
+    "    tractorSanction.all (farmInspectionHears.contains ·) = true ∧ chiefInspectorMay ++ regionalInspectorsMay ++ inspectorsMay = [1, 2, 3] := by",
     "  decide",
     "",
 ]
