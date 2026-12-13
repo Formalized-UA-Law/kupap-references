@@ -93,6 +93,17 @@ PINS = [
     (4416, "excludedInsideRange", r"статт\S+ (124 2) .*виключено", ("124 2",), (1240200,)),
     (888, "ownersLiableFor", r"частиною другою статті (122 2) частинами другою і третьою статті (132 1) цього кодексу зафіксовані", ("122 2", "132 1"), (1220200, 1320100)),
     (14404, "enforcementNames", r"передбачені статтею (132 2) цього кодексу та про порушення правил зупинки", ("132 2",), (1320200,)),
+    (11304, "commissionPartOf182", r"(частиною першою статті 182) статтями 183", ("частиною першою статті 182",), (182, 1)),
+    (11370, "policePartOf182", r"(частина перша статті 182) статті 183", ("частина перша статті 182",), (182, 1)),
+    (11319, "firstBodyPartOf1521", r"частинами першою п.?ятою та (восьмою) статті 152 1 статтею 159", ("восьмою",), (8,)),
+    (11325, "parkingPartOf1521", r"частинами першою другою та (восьмою) статті 152 1 цього кодексу", ("восьмою",), (8,)),
+    (11370, "policePartOf1521", r"частини шоста сьома і (восьма) статті 152 1", ("восьма",), (8,)),
+    (11628, "firstPartsOf1666", r"частини (третя) (шоста) статті 166 6", ("третя", "шоста"), (3, 4, 5, 6)),
+    (11652, "secondPartsOf1666", r"частини (третя) (четверта) статті 166 6", ("третя", "четверта"), (3, 4)),
+    (11457, "waterTransportWhole", r"статті 114 115 116 116 1 (116 2) 116 3", ("116 2",), (1160200,)),
+    (11370, "policePartOf1162", r"частина четверта статті (116 2) стаття 117", ("116 2",), (1160200,)),
+    (12751, "fireBrigadeProtocols", r"статті (120) (175) (188 8)$", ("120", "175", "188 8"), (1200000, 1750000, 1880800)),
+    (12880, "noProtocolFor", r"передбачених статтями 77 1 (120) (175) 175 2 175 3 (188 8) цього кодексу$", ("120", "175", "188 8"), (1200000, 1750000, 1880800)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
@@ -101,7 +112,7 @@ GUARDS = [
     ("article16316Named", r"\b163 16\b", [6063, 11652, 12114, 12183]),
 ]
 
-EXPECTED_COUNTS = {'reference': 1888, 'selfReference': 1, 'pin': 46}
+EXPECTED_COUNTS = {'reference': 1888, 'selfReference': 1, 'pin': 57}
 EXPECTED_TALLIES = {'byKind': {'article': 575, 'bareArticle': 575, 'other': 239, 'part': 495, 'point': 4},
  'notInForce': [[12663, 1860200], [12663, 1860400]],
  'anchorMissing': [],
@@ -224,6 +235,18 @@ EXTRA_LEAN = [
     "/-- Article 300-1 speaks of decisions under article 132-2, which article 14-3 does not name. -/",
     "theorem enforcement_names_an_article_outside_the_owners_list :",
     "    enforcementNames.all (fun a => !ownersLiableFor.contains a) = true := by",
+    "  decide",
+    "",
+    "/-- Parts named by two or three bodies: part one of article 182, part eight of article 152-1,",
+    "parts three and four of article 166-6, and article 116-2 whole and by part. -/",
+    "theorem parts_given_twice :",
+    "    commissionPartOf182 = policePartOf182 ∧ firstBodyPartOf1521 = parkingPartOf1521 ∧ parkingPartOf1521 = policePartOf1521 ∧",
+    "      secondPartsOf1666.all (firstPartsOf1666.contains ·) = true ∧ waterTransportWhole = policePartOf1162 := by",
+    "  decide",
+    "",
+    "/-- Article 255 lets the fire brigade draw up protocols on the three articles for which",
+    "article 258 says no protocol is drawn up. -/",
+    "theorem protocols_allowed_and_not_drawn_up : fireBrigadeProtocols = noProtocolFor := by",
     "  decide",
     "",
 ]

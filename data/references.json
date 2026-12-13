@@ -30739,6 +30739,132 @@
       "values": [
         1320200
       ]
+    },
+    {
+      "line": 11304,
+      "name": "commissionPartOf182",
+      "words": [
+        "частиною першою статті 182"
+      ],
+      "values": [
+        182,
+        1
+      ]
+    },
+    {
+      "line": 11370,
+      "name": "policePartOf182",
+      "words": [
+        "частина перша статті 182"
+      ],
+      "values": [
+        182,
+        1
+      ]
+    },
+    {
+      "line": 11319,
+      "name": "firstBodyPartOf1521",
+      "words": [
+        "восьмою"
+      ],
+      "values": [
+        8
+      ]
+    },
+    {
+      "line": 11325,
+      "name": "parkingPartOf1521",
+      "words": [
+        "восьмою"
+      ],
+      "values": [
+        8
+      ]
+    },
+    {
+      "line": 11370,
+      "name": "policePartOf1521",
+      "words": [
+        "восьма"
+      ],
+      "values": [
+        8
+      ]
+    },
+    {
+      "line": 11628,
+      "name": "firstPartsOf1666",
+      "words": [
+        "третя",
+        "шоста"
+      ],
+      "values": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "line": 11652,
+      "name": "secondPartsOf1666",
+      "words": [
+        "третя",
+        "четверта"
+      ],
+      "values": [
+        3,
+        4
+      ]
+    },
+    {
+      "line": 11457,
+      "name": "waterTransportWhole",
+      "words": [
+        "116 2"
+      ],
+      "values": [
+        1160200
+      ]
+    },
+    {
+      "line": 11370,
+      "name": "policePartOf1162",
+      "words": [
+        "116 2"
+      ],
+      "values": [
+        1160200
+      ]
+    },
+    {
+      "line": 12751,
+      "name": "fireBrigadeProtocols",
+      "words": [
+        "120",
+        "175",
+        "188 8"
+      ],
+      "values": [
+        1200000,
+        1750000,
+        1880800
+      ]
+    },
+    {
+      "line": 12880,
+      "name": "noProtocolFor",
+      "words": [
+        "120",
+        "175",
+        "188 8"
+      ],
+      "values": [
+        1200000,
+        1750000,
+        1880800
+      ]
     }
   ],
   "guards": [
@@ -30769,7 +30895,7 @@
   "counts": {
     "reference": 1888,
     "selfReference": 1,
-    "pin": 46
+    "pin": 57
   },
   "tallies": {
     "byKind": {

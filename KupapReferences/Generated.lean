@@ -2005,6 +2005,28 @@ def excludedInsideRange : List Nat := [1240200]
 def ownersLiableFor : List Nat := [1220200, 1320100]
 /-- Line 14404: 132 2. -/
 def enforcementNames : List Nat := [1320200]
+/-- Line 11304: частиною першою статті 182. -/
+def commissionPartOf182 : List Nat := [182, 1]
+/-- Line 11370: частина перша статті 182. -/
+def policePartOf182 : List Nat := [182, 1]
+/-- Line 11319: восьмою. -/
+def firstBodyPartOf1521 : List Nat := [8]
+/-- Line 11325: восьмою. -/
+def parkingPartOf1521 : List Nat := [8]
+/-- Line 11370: восьма. -/
+def policePartOf1521 : List Nat := [8]
+/-- Line 11628: третя / шоста. -/
+def firstPartsOf1666 : List Nat := [3, 4, 5, 6]
+/-- Line 11652: третя / четверта. -/
+def secondPartsOf1666 : List Nat := [3, 4]
+/-- Line 11457: 116 2. -/
+def waterTransportWhole : List Nat := [1160200]
+/-- Line 11370: 116 2. -/
+def policePartOf1162 : List Nat := [1160200]
+/-- Line 12751: 120 / 175 / 188 8. -/
+def fireBrigadeProtocols : List Nat := [1200000, 1750000, 1880800]
+/-- Line 12880: 120 / 175 / 188 8. -/
+def noProtocolFor : List Nat := [1200000, 1750000, 1880800]
 
 theorem reference_count : references.length = 1888 := rfl
 theorem self_reference_count : selfReferences.length = 1 := rfl
@@ -2122,6 +2144,18 @@ theorem range_runs_over_an_excluded_article :
 /-- Article 300-1 speaks of decisions under article 132-2, which article 14-3 does not name. -/
 theorem enforcement_names_an_article_outside_the_owners_list :
     enforcementNames.all (fun a => !ownersLiableFor.contains a) = true := by
+  decide
+
+/-- Parts named by two or three bodies: part one of article 182, part eight of article 152-1,
+parts three and four of article 166-6, and article 116-2 whole and by part. -/
+theorem parts_given_twice :
+    commissionPartOf182 = policePartOf182 ∧ firstBodyPartOf1521 = parkingPartOf1521 ∧ parkingPartOf1521 = policePartOf1521 ∧
+      secondPartsOf1666.all (firstPartsOf1666.contains ·) = true ∧ waterTransportWhole = policePartOf1162 := by
+  decide
+
+/-- Article 255 lets the fire brigade draw up protocols on the three articles for which
+article 258 says no protocol is drawn up. -/
+theorem protocols_allowed_and_not_drawn_up : fireBrigadeProtocols = noProtocolFor := by
   decide
 
 end KupapReferences.Generated
