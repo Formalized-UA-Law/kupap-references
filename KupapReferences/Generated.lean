@@ -1963,6 +1963,22 @@ def officialRepeatFine : List Nat := [200, 250]
 def boatFirstFine : List Nat := [25]
 /-- Line 3777: двадцяти. -/
 def boatRepeatFine : List Nat := [20]
+/-- Line 11304: 189 1. -/
+def commissionHears1891 : List Nat := [1890100]
+/-- Line 11343: першою. -/
+def courtsHear1891 : List Nat := [1]
+/-- Line 11931: друга. -/
+def assayHears1891 : List Nat := [2]
+/-- Line 11676: резервістами / служби зовнішньої розвідки україни. -/
+def militaryOfficeExcept : List Nat := [235]
+/-- Line 11709: резервістами. -/
+def securityServiceTakes : List Nat := [2350200]
+/-- Line 11721: військовозобов'язаними служби зовнішньої розвідки україни. -/
+def intelligenceServiceTakes : List Nat := [2350300]
+/-- Line 14434: протягом 30 днів з дня набрання законної сили постановою. -/
+def roadFineTerm : List Nat := [30]
+/-- Line 14449: підлягає примусовому виконанню протягом 30 днів. -/
+def transportFineTerm : List Nat := [30]
 
 theorem reference_count : references.length = 1888 := rfl
 theorem self_reference_count : selfReferences.length = 1 := rfl
@@ -2042,6 +2058,21 @@ theorem repeat_is_fined_less :
     architectRepeatFine.getLast? = some 1700 ∧ architectFirstFine.head? = some 2000 ∧
       officialRepeatFine.getLast? = some 250 ∧ officialFirstFine.head? = some 500 ∧
       boatRepeatFine = [20] ∧ boatFirstFine = [25] := by
+  decide
+
+/-- Article 218 gives the whole article 189-1 to the commissions; article 221 gives its part
+one to the courts, article 244-1 its part two to another body. -/
+theorem article_189_1_has_two_bodies_for_each_part : commissionHears1891 = [1890100] ∧ courtsHear1891 = [1] ∧ assayHears1891 = [2] := by
+  decide
+
+/-- Article 235 leaves out the reservists of both services; article 235-2 takes the reservists
+of the Security Service; article 235-3 speaks of persons liable for service only. -/
+theorem intelligence_reservists_are_left_out :
+    militaryOfficeExcept = [235] ∧ securityServiceTakes = [2350200] ∧ intelligenceServiceTakes = [2350300] := by
+  decide
+
+/-- Articles 300-1 and 300-2 use the same thirty days: one for paying, the other for enforcing. -/
+theorem thirty_days_for_two_things : roadFineTerm = transportFineTerm := by
   decide
 
 end KupapReferences.Generated

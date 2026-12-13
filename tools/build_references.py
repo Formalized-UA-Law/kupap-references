@@ -71,6 +71,15 @@ PINS = [
     (3180, "officialRepeatFine", r"^тягнуть за собою накладення штрафу на посадових осіб від (\S+) до (\S+ \S+) неоподатковуваних", ("двохсот", "двохсот п'ятдесяти"), (200, 250)),
     (3771, "boatFirstFine", r"^тягне за собою попередження або накладення штрафу в розмірі (\S+ \S+) неоподатковуваних", ("двадцяти п'яти",), (25,)),
     (3777, "boatRepeatFine", r"^тягне за собою накладення штрафу в розмірі (\S+) неоподатковуваних", ("двадцяти",), (20,)),
+    (11304, "commissionHears1891", r"статтями 183 185 12 186 189 (189 1) 212 1 цього кодексу$", ("189 1",), (1890100,)),
+    (11343, "courtsHear1891", r"частиною (першою) статті 189 1 статтями 189 3", ("першою",), (1,)),
+    (11931, "assayHears1891", r"частина (друга) статті 189 1$", ("друга",), (2,)),
+    (11676, "militaryOfficeExcept", r"статті 210 210 1 211 крім правопорушень вчинених військовозобов.?язаними чи (резервістами) які перебувають у запасі служби безпеки україни або (служби зовнішньої розвідки україни)",
+     ("резервістами", "служби зовнішньої розвідки україни"), (235,)),
+    (11709, "securityServiceTakes", r"у частині правопорушень вчинених військовозобов.?язаними чи (резервістами) які перебувають у запасі служби безпеки україни$", ("резервістами",), (2350200,)),
+    (11721, "intelligenceServiceTakes", r"статті 210 210 1 211 у частині правопорушень вчинених (військовозобов.?язаними служби зовнішньої розвідки україни)$", ("військовозобов'язаними служби зовнішньої розвідки україни",), (2350300,)),
+    (14434, "roadFineTerm", r"^у разі несплати штрафу особами зазначеними у частинах першій та другій статті 14 2 цього кодексу (протягом 30 днів з дня набрання законної сили постановою)", ("протягом 30 днів з дня набрання законної сили постановою",), (30,)),
+    (14449, "transportFineTerm", r"^у разі несплати штрафу особами зазначеними у частині першій цієї статті постанова .* (підлягає примусовому виконанню протягом 30 днів) з дня набрання нею законної сили$", ("підлягає примусовому виконанню протягом 30 днів",), (30,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
@@ -79,7 +88,7 @@ GUARDS = [
     ("article16316Named", r"\b163 16\b", [6063, 11652, 12114, 12183]),
 ]
 
-EXPECTED_COUNTS = {'reference': 1888, 'selfReference': 1, 'pin': 25}
+EXPECTED_COUNTS = {'reference': 1888, 'selfReference': 1, 'pin': 33}
 EXPECTED_TALLIES = {'byKind': {'article': 575, 'bareArticle': 575, 'other': 239, 'part': 495, 'point': 4},
  'notInForce': [[12663, 1860200], [12663, 1860400]],
  'anchorMissing': [],
@@ -164,6 +173,21 @@ EXTRA_LEAN = [
     "    architectRepeatFine.getLast? = some 1700 ∧ architectFirstFine.head? = some 2000 ∧",
     "      officialRepeatFine.getLast? = some 250 ∧ officialFirstFine.head? = some 500 ∧",
     "      boatRepeatFine = [20] ∧ boatFirstFine = [25] := by",
+    "  decide",
+    "",
+    "/-- Article 218 gives the whole article 189-1 to the commissions; article 221 gives its part",
+    "one to the courts, article 244-1 its part two to another body. -/",
+    "theorem article_189_1_has_two_bodies_for_each_part : commissionHears1891 = [1890100] ∧ courtsHear1891 = [1] ∧ assayHears1891 = [2] := by",
+    "  decide",
+    "",
+    "/-- Article 235 leaves out the reservists of both services; article 235-2 takes the reservists",
+    "of the Security Service; article 235-3 speaks of persons liable for service only. -/",
+    "theorem intelligence_reservists_are_left_out :",
+    "    militaryOfficeExcept = [235] ∧ securityServiceTakes = [2350200] ∧ intelligenceServiceTakes = [2350300] := by",
+    "  decide",
+    "",
+    "/-- Articles 300-1 and 300-2 use the same thirty days: one for paying, the other for enforcing. -/",
+    "theorem thirty_days_for_two_things : roadFineTerm = transportFineTerm := by",
     "  decide",
     "",
 ]

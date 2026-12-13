@@ -30517,6 +30517,87 @@
       "values": [
         20
       ]
+    },
+    {
+      "line": 11304,
+      "name": "commissionHears1891",
+      "words": [
+        "189 1"
+      ],
+      "values": [
+        1890100
+      ]
+    },
+    {
+      "line": 11343,
+      "name": "courtsHear1891",
+      "words": [
+        "першою"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 11931,
+      "name": "assayHears1891",
+      "words": [
+        "друга"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 11676,
+      "name": "militaryOfficeExcept",
+      "words": [
+        "резервістами",
+        "служби зовнішньої розвідки україни"
+      ],
+      "values": [
+        235
+      ]
+    },
+    {
+      "line": 11709,
+      "name": "securityServiceTakes",
+      "words": [
+        "резервістами"
+      ],
+      "values": [
+        2350200
+      ]
+    },
+    {
+      "line": 11721,
+      "name": "intelligenceServiceTakes",
+      "words": [
+        "військовозобов'язаними служби зовнішньої розвідки україни"
+      ],
+      "values": [
+        2350300
+      ]
+    },
+    {
+      "line": 14434,
+      "name": "roadFineTerm",
+      "words": [
+        "протягом 30 днів з дня набрання законної сили постановою"
+      ],
+      "values": [
+        30
+      ]
+    },
+    {
+      "line": 14449,
+      "name": "transportFineTerm",
+      "words": [
+        "підлягає примусовому виконанню протягом 30 днів"
+      ],
+      "values": [
+        30
+      ]
     }
   ],
   "guards": [
@@ -30547,7 +30628,7 @@
   "counts": {
     "reference": 1888,
     "selfReference": 1,
-    "pin": 25
+    "pin": 33
   },
   "tallies": {
     "byKind": {
